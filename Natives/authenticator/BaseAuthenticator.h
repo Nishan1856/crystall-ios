@@ -24,5 +24,6 @@ extern NSString *const CrystallSignInAgain;
 @interface MicrosoftAuthenticator : BaseAuthenticator
 
 + (void)clearTokenDataOfProfile:(NSString *)profile;
++ (NSDictionary *)tokenDataOfProfile:(NSString *)profile;
 
 @end
