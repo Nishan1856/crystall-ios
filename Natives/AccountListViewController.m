@@ -172,8 +172,50 @@
 }
 
 - (void)actionAddAccount:(UITableViewCell *)sender {
-    // Only accounts from Microsoft: Crystall has no offline accounts (FORKS.md)
-    [self actionLoginMicrosoft:sender];
+    UIAlertController *picker = [UIAlertController alertControllerWithTitle:localize(@"login.option.add", nil)
+        message:nil preferredStyle:UIAlertControllerStyleActionSheet];
+    [picker addAction:[UIAlertAction actionWithTitle:@"Microsoft account" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [self actionLoginMicrosoft:sender];
+    }]];
+    [picker addAction:[UIAlertAction actionWithTitle:@"Local account (offline)" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [self actionLoginLocal:sender];
+    }]];
+    [picker addAction:[UIAlertAction actionWithTitle:localize(@"Cancel", nil) style:UIAlertActionStyleCancel handler:nil]];
+    if (UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+        picker.popoverPresentationController.sourceView = sender;
+        picker.popoverPresentationController.sourceRect = sender.bounds;
+    }
+    [self presentViewController:picker animated:YES completion:nil];
+}
+
+- (void)actionLoginLocal:(UITableViewCell *)sender {
+    UIAlertController *prompt = [UIAlertController alertControllerWithTitle:@"Local account"
+        message:@"Enter a username (1–16 letters, numbers, or underscores)." preferredStyle:UIAlertControllerStyleAlert];
+    [prompt addTextFieldWithConfigurationHandler:^(UITextField *field) {
+        field.placeholder = @"Username";
+        field.autocapitalizationType = UITextAutocapitalizationTypeNone;
+        field.autocorrectionType = UITextAutocorrectionTypeNo;
+        field.clearButtonMode = UITextFieldViewModeWhileEditing;
+    }];
+    [prompt addAction:[UIAlertAction actionWithTitle:localize(@"Cancel", nil) style:UIAlertActionStyleCancel handler:nil]];
+    [prompt addAction:[UIAlertAction actionWithTitle:@"Add" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        NSString *username = [prompt.textFields.firstObject.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+        NSCharacterSet *allowed = [NSCharacterSet characterSetWithCharactersInString:@"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"];
+        if (username.length < 1 || username.length > 16 || [username rangeOfCharacterFromSet:allowed.invertedSet].location != NSNotFound) {
+            showDialog(localize(@"Error", nil), @"Use 1–16 letters, numbers, or underscores.");
+            return;
+        }
+        self.modalInPresentation = YES;
+        self.tableView.userInteractionEnabled = NO;
+        [self addActivityIndicatorTo:sender];
+        id callback = ^(id status, BOOL success) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [self callbackMicrosoftAuth:status success:success forCell:sender];
+            });
+        };
+        [[[LocalAuthenticator alloc] initWithInput:username] loginWithCallback:callback];
+    }]];
+    [self presentViewController:prompt animated:YES completion:nil];
 }
 
 - (void)actionLoginMicrosoft:(UITableViewCell *)sender {
