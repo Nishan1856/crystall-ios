@@ -765,12 +765,6 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
             getenv("AME_HOME"), getPrefObject(@"general.game_directory"),
             [PLProfiles resolveKeyForCurrentProfile:@"gameDir"]]
             .stringByStandardizingPath;
-        if (!BaseAuthenticator.mayPlay) {
-            NSLog(@"[JavaLauncher] This account does not own Minecraft");
-            UIKit_returnToSplitView();
-            showDialog(localize(@"Error", nil), localize(@"login.needs_minecraft", nil));
-            return 1;
-        }
         // A modpack whose install did not finish (ModpackUtils' marker): with mods missing it would only stop in
         // Fabric's or Forge's error, so say what is wrong instead
         if ([NSFileManager.defaultManager fileExistsAtPath:[gameDir stringByAppendingPathComponent:@".crystall-pack-incomplete"]]) {
