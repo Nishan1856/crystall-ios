@@ -3,8 +3,8 @@
   "identifier": "com.crystall.ios.source",
   "subtitle": "Minecraft: Java Edition launcher for iOS",
   "description": "Play Minecraft: Java Edition on iPhone and iPad. Crystall is a launcher built on Amethyst-iOS with a new Home screen, controller support everywhere, one-tap mods (Fabric API, Sodium, Iris and more) and Java that downloads by itself the first time a version needs it.\n\nBeta: things can still break. A Minecraft: Java Edition account is needed, and JIT (for example with StikDebug) for the game to run.",
-  "iconURL": "https://nichtpio1.github.io/crystall-ios/crystall-icon.png",
-  "website": "https://nichtpio1.github.io/crystall-ios/",
+  "iconURL": "https://nishan1856.github.io/crystall-ios/crystall-icon.png",
+  "website": "https://nishan1856.github.io/crystall-ios/",
   "tintColor": "#7d35bd",
   "apps": [
     {
@@ -13,27 +13,27 @@
       "developerName": "Nichtpino1",
       "subtitle": "Minecraft: Java Edition launcher (beta)",
       "localizedDescription": "Play Minecraft: Java Edition on iPhone and iPad. Crystall is a launcher built on Amethyst-iOS with a new Home screen, controller support everywhere, one-tap mods (Fabric API, Sodium, Iris and more) and Java that downloads by itself the first time a version needs it.\n\nBeta: things can still break. A Minecraft: Java Edition account is needed, and JIT (for example with StikDebug) for the game to run.",
-      "iconURL": "https://nichtpio1.github.io/crystall-ios/crystall-icon.png",
+      "iconURL": "https://nishan1856.github.io/crystall-ios/crystall-icon.png",
       "tintColor": "#7d35bd",
       "category": "games",
       "beta": true,
       "screenshotURLs": [],
       "versions": [
         {
-          "version": "1.0b147",
-          "buildVersion": "147",
-          "date": "2027-01-01T18:21:14Z",
-          "localizedDescription": "## Crashes fixed\n\nFound through the reports you sent from the app. Thank you, they help a lot.\n\n- **Modpacks that closed at the start:** with some mods, such as the ones in Fabulously Optimized, the game looked for a part of Minecraft's narrator that Crystall did not have. Seen in 1.20.1 and 26.2.\n- **Iris on Minecraft 26.4:** the game closed while it was starting, because two Vulkan classes were missing.\n- **Create:** with the renderer on \"Auto\", Crystall now chooses MobileGlues when Create is installed. The one it chose before cannot draw Create's machines, and the game could freeze when you placed one. Not tried on a device yet.",
-          "downloadURL": "https://github.com/Nichtpio1/crystall-ios/releases/download/v1.0b147/Crystall.ipa",
-          "size": 323827836,
+          "version": "1.0b1",
+          "buildVersion": "1",
+          "date": "2027-01-02T07:21:21Z",
+          "localizedDescription": "The first beta of Crystall, a Minecraft: Java Edition launcher for iPhone and iPad built on Amethyst-iOS.\n\n**This is a beta:** expect bugs, and keep a backup of worlds you care about.\n\nWhat's in it:\n- A new Home screen with your player head, your own background (picture, GIF or video, with sound) on every launcher screen, and a quick Play button\n- One-tap installs of Fabric API, Sodium, Iris, Lithium, Mod Menu and Simple Voice Chat, plus a performance pack\n- Mods & more: browse and install mods, modpacks, resource packs, shaders and datapacks\n- Controller support across the launcher, with an animated focus ring you can recolour in Settings\n- Java downloads by itself the first time a Minecraft version needs it, and stays installed (download them ahead of time in Settings → Download Java)\n- Microphone for voice chat mods\n- iPad extras: drag .jar or .zip files onto the launcher, keyboard shortcuts (⌘↩ Play, ⌘1–9 pages, ⌘, Settings), warnings for low battery and heat\n\nGood to know:\n- You need a Minecraft: Java Edition account, and JIT (for example StikDebug) to start the game.\n- The newest Minecraft versions (26.x) are still being worked on and may not start yet.\n- Two downloads: Crystall.ipa (small; Java downloads when needed) and Crystall-with-Java.ipa (all Java built in, for playing offline from the start).",
+          "downloadURL": "https://github.com/Nishan1856/crystall-ios/releases/download/v1.0b1/Crystall.ipa",
+          "size": 323826680,
           "minOSVersion": "14.0"
         }
       ],
-      "version": "1.0b147",
-      "versionDate": "2027-01-01T18:21:14Z",
-      "versionDescription": "## Crashes fixed\n\nFound through the reports you sent from the app. Thank you, they help a lot.\n\n- **Modpacks that closed at the start:** with some mods, such as the ones in Fabulously Optimized, the game looked for a part of Minecraft's narrator that Crystall did not have. Seen in 1.20.1 and 26.2.\n- **Iris on Minecraft 26.4:** the game closed while it was starting, because two Vulkan classes were missing.\n- **Create:** with the renderer on \"Auto\", Crystall now chooses MobileGlues when Create is installed. The one it chose before cannot draw Create's machines, and the game could freeze when you placed one. Not tried on a device yet.",
-      "downloadURL": "https://github.com/Nichtpio1/crystall-ios/releases/download/v1.0b147/Crystall.ipa",
-      "size": 323827836,
+      "version": "1.0b1",
+      "versionDate": "2027-01-02T07:21:21Z",
+      "versionDescription": "The first beta of Crystall, a Minecraft: Java Edition launcher for iPhone and iPad built on Amethyst-iOS.\n\n**This is a beta:** expect bugs, and keep a backup of worlds you care about.\n\nWhat's in it:\n- A new Home screen with your player head, your own background (picture, GIF or video, with sound) on every launcher screen, and a quick Play button\n- One-tap installs of Fabric API, Sodium, Iris, Lithium, Mod Menu and Simple Voice Chat, plus a performance pack\n- Mods & more: browse and install mods, modpacks, resource packs, shaders and datapacks\n- Controller support across the launcher, with an animated focus ring you can recolour in Settings\n- Java downloads by itself the first time a Minecraft version needs it, and stays installed (download them ahead of time in Settings → Download Java)\n- Microphone for voice chat mods\n- iPad extras: drag .jar or .zip files onto the launcher, keyboard shortcuts (⌘↩ Play, ⌘1–9 pages, ⌘, Settings), warnings for low battery and heat\n\nGood to know:\n- You need a Minecraft: Java Edition account, and JIT (for example StikDebug) to start the game.\n- The newest Minecraft versions (26.x) are still being worked on and may not start yet.\n- Two downloads: Crystall.ipa (small; Java downloads when needed) and Crystall-with-Java.ipa (all Java built in, for playing offline from the start).",
+      "downloadURL": "https://github.com/Nishan1856/crystall-ios/releases/download/v1.0b1/Crystall.ipa",
+      "size": 323826680,
       "appPermissions": {
         "entitlements": [
           "application-identifier",
