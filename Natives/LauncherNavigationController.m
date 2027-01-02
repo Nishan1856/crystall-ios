@@ -379,11 +379,6 @@ static void *ProgressObserverContext = &ProgressObserverContext;
         return;
     }
 
-    if (!BaseAuthenticator.mayPlay) {
-        [self askToSignIn:localize(@"login.needs_minecraft.title", nil) why:localize(@"login.needs_minecraft", nil)];
-        return;
-    }
-
     // A word first in Low Power Mode (once per app run)
     static BOOL confirmed;
     if (!confirmed) {
