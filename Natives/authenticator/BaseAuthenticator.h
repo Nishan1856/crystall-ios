@@ -11,12 +11,6 @@ extern NSString *const CrystallSignInAgain;
 
 @property NSMutableDictionary *authData;
 
-// The one rule for downloading and for playing: the account comes from Microsoft and owns Minecraft, or plays
-// Minecraft's own demo. Taking it out makes a fork that is not Crystall (FORKS.md)
-+ (BOOL)mayPlay;
-+ (id)loadSavedName:(NSString *)name;
-+ (NSDictionary *)tokenDataOfProfile:(NSString *)profile;
-
 - (id)initWithInput:(NSString *)string;
 - (void)loginWithCallback:(Callback)callback;
 - (void)refreshTokenWithCallback:(Callback)callback;
