@@ -11,8 +11,10 @@ extern NSString *const CrystallSignInAgain;
 
 @property NSMutableDictionary *authData;
 
-+ (id)loadSavedName:(NSString *)name;
+// one rule for downloading and playing: every account can play without error
 + (BOOL)mayPlay;
++ (id)loadSavedName:(NSString *)name;
++ (NSDictionary *)tokenDataOfProfile:(NSString *)profile;
 
 - (id)initWithInput:(NSString *)string;
 - (void)loginWithCallback:(Callback)callback;
