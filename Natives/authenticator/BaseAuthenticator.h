@@ -11,6 +11,8 @@ extern NSString *const CrystallSignInAgain;
 
 @property NSMutableDictionary *authData;
 
++ (id)loadSavedName:(NSString *)name;
+
 - (id)initWithInput:(NSString *)string;
 - (void)loginWithCallback:(Callback)callback;
 - (void)refreshTokenWithCallback:(Callback)callback;
