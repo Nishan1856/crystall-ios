@@ -378,16 +378,10 @@ static NSDictionary *downloadEntry(NSString *url, NSUInteger size, NSString *sha
     [self finishDownloadWithErrorString:errorStr];
 }
 
-// Check if the account has permission to download
+// Allow local account to download minecraft resources
 - (BOOL)checkAccessWithDialog:(BOOL)show {
-    BOOL accessible = BaseAuthenticator.mayPlay;
-    if (!accessible) {
-        [self.progress cancel];
-        if (show) {
-            [self finishDownloadWithErrorString:localize(@"login.needs_minecraft", nil)];
-        }
-    }
-    return accessible;
+    (void)show;
+    return YES;
 }
 
 #pragma mark - File verification
