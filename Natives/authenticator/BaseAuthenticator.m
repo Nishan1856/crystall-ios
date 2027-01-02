@@ -20,10 +20,9 @@ static BaseAuthenticator *current = nil;
 }
 
 + (BOOL)mayPlay {
-    NSDictionary *account = BaseAuthenticator.current.authData;
-    // Only a sign-in with Microsoft gives both. Without Minecraft its name starts with "Demo.", which starts the demo
-    NSString *gamertag = account[@"xboxGamertag"];
-    return [gamertag isKindOfClass:NSString.class] && gamertag.length > 0 && [account[@"expiresAt"] longValue] != 0;
+    BaseAuthenticator *account = self.current;
+    NSString *username = account.authData[@"username"];
+    return [username isKindOfClass:NSString.class] && username.length > 0;
 }
 
 + (id)loadSavedName:(NSString *)name {
